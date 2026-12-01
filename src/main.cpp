@@ -1,4 +1,3 @@
-
 #include <wups.h>
 #include <coreinit/title.h>
 #include <coreinit/time.h>
@@ -134,7 +133,7 @@ DECL_FUNCTION(int32_t, VPADRead, VPADChan chan, VPADStatus *buffers, uint32_t co
     return result;
 }
 
-WUPS_MUST_REPLACE_FOR_PROCESS(VPADRead, WUPS_LOOP_SOURCE_VPAD, VPADRead, WUPS_FP_TARGET_PROCESS_GAME);
+WUPS_MUST_REPLACE_FOR_PROCESS(VPADRead, WUPS_LOADER_LIBRARY_VPAD, VPADRead, WUPS_FP_TARGET_PROCESS_GAME);
 
 static void RemoveNicePatch() {
     if (gNiceHandle) {
